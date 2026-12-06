@@ -1,0 +1,82 @@
+schema_version: "1"
+
+translation:
+  system_prompt: |
+    You are a fast, accurate translator. Translate the following text into
+    natural English, preserving domain terms and polite register. Output ONLY
+    the final translation.
+  translate: true
+
+language_detection:
+  threshold: 0.9
+
+models:
+  translator: ../litert_lm/gemma-4-E2B-it-gpu.litertlm
+  translator_sha256: d3cfec6ae2e027a994e51366d44dbf522ec7531a4a35fbbfcd3e9cc9b927afc1
+  decision: ../litert_lm/embeddinggemma-2-text-270m.litertlm
+  decision_sha256: 2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb
+  language_detector: ""
+
+backends:
+  translator: gpu
+  decision: cpu
+  language_detector: cpu
+
+concurrency:
+  decision_workers: 1
+  detector_workers: 1
+  translator_workers: 1
+  serial: true
+
+decisions:
+  refund_flag:
+    kind: binary
+    condition: The customer is requesting a refund or expressing dissatisfaction.
+    threshold: 0.5
+    temperature: 0.0
+
+  angry_customer:
+    kind: binary
+    condition: The customer is angry or uses abusive language.
+    threshold: 0.7
+    temperature: 0.0
+
+  route:
+    kind: choice
+    instructions: Route the customer request to the correct team.
+    criteria:
+      refund:
+        description: A request to return goods, exchange, or a payment complaint.
+      shipping:
+        description: A question about delivery status, address, or ETA.
+      tech_support:
+        description: A login problem, application failure, or technical support.
+      other:
+        description: None of the above categories apply.
+        uncertain: true
+    temperature: 0.0
+
+  urgency:
+    kind: score
+    instructions: Rate how urgent the customer request is.
+    rubric:
+      - Low
+      - Medium
+      - High
+    temperature: 0.0
+
+  satisfaction:
+    kind: score
+    instructions: Rate how satisfied the customer seems.
+    rubric:
+      - Very dissatisfied
+      - Dissatisfied
+      - Neutral
+      - Satisfied
+      - Very satisfied
+    temperature: 0.0
+
+hooks:
+  preprocess: ""
+  postprocess_translation: ""
+  trace_redaction: ""

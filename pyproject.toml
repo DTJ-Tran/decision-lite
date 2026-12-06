@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "decision-sdk"
+version = "0.1.0"
+description = "DecisionLite: embeddable Python SDK that turns text in any language into a structured decision."
+requires-python = ">=3.12"
+dependencies = [
+    "mediapipe>=1.2.3",
+    "litert-lm-api>=0.19.2",
+    "PyYAML>=6.0.3",
+    "numpy>=2.3.5",
+]
+
+[project.optional-dependencies]
+otel = [
+    "opentelemetry-api>=1.42.1",
+    "opentelemetry-sdk>=1.42.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["decision_sdk*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+markers = [
+    "integration: tests that require real model files",
+]
+filterwarnings = ["ignore::DeprecationWarning"]

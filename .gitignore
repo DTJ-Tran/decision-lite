@@ -1,0 +1,32 @@
+# Python: generated files, never commit these
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# virtual environments and local settings
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# model files are large and live outside the repo (Graphindex/model/)
+*.litertlm
+*.tflite
+
+# editor and OS
+.DS_Store
+.idea/
+.vscode/
+
+# Claude Code and deepeval: personal tooling, never committed
+.claude/
+.deepeval/
